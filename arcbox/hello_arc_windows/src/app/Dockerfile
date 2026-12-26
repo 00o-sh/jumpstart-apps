@@ -6,7 +6,7 @@ ARG IMAGE_VERSION
 ARG IMAGE_SOURCE_REVISION
 
 # Set environment variables for Node.js version and download URL
-ENV NODE_VERSION=18.18.2
+ENV NODE_VERSION=24.24.0
 ENV NODE_DOWNLOAD_URL=https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-win-x64.zip
 
 # Download Node.js, extract, and set up the path
@@ -45,4 +45,4 @@ RUN npm install
 COPY . c:\\app
 
 #USER node
-CMD [ "C:\\nodejs\\node-v18.18.2-win-x64\\npm.cmd", "start" ]
+CMD [ "C:\\nodejs\\node-v24.24.0-win-x64\\npm.cmd", "start" ]

@@ -16,5 +16,10 @@
     "hello-arc-windows": "file:",
     "minimist": ">=1.2.8",
     "morgan": "^1.10.0"
+  },
+  "overrides": {
+    "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+    "send": "npm:@unabandoned/send@^2.1.0",
+    "serve-static": "npm:@unabandoned/serve-static@^4.0.0"
   }
 }

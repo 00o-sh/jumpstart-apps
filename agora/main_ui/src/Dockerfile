@@ -1,5 +1,5 @@
 ﻿# build environment
-FROM mcr.microsoft.com/cbl-mariner/base/nodejs:18 as build
+FROM mcr.microsoft.com/azurelinux/base/nodejs:24 as build
 WORKDIR /app
 COPY . .
 RUN npm install --production
