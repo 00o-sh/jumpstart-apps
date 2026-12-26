@@ -50,5 +50,15 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "overrides": {
+    "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+    "escodegen@2": "npm:@unabandoned/escodegen@^2.2.1",
+    "events": "npm:@unabandoned/events@^3.3.8",
+    "file-loader": "npm:@unabandoned/file-loader@^7.0.0",
+    "readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
+    "send": "npm:@unabandoned/send@^2.1.0",
+    "serve-static": "npm:@unabandoned/serve-static@^4.0.0",
+    "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4"
   }
 }
