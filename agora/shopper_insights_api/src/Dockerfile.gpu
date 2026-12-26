@@ -1,5 +1,5 @@
 # Use a base Python image
-FROM mcr.microsoft.com/cbl-mariner/base/python:3
+FROM mcr.microsoft.com/azurelinux/base/python:3.12
 
 # Copy application files to the container
 WORKDIR /usr/src/app
