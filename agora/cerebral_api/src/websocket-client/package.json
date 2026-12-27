@@ -13,5 +13,8 @@
     "socket.io-client": "^4.8.1"
   },
   "devDependencies": {},
-  "description": ""
+  "description": "",
+  "overrides": {
+    "debug": "npm:@unabandoned/debug@^5.0.0"
+  }
 }
