@@ -1,85 +1,40 @@
-# Introduction
+# Agora UI
 
-This is a step by step guide to run the latest Agora UI on local environment.
+The web app of Jumpstart Agora, with a page for each role. It is built with [Vite](https://vite.dev) and tested with [Vitest](https://vitest.dev).
 
-## Prerequisites
+## Running the app
 
-- Install Node.js
-If you do not have Node installed, please use the following insturctuions for that which installs the Node version 22.
+You need Node.js 22.12 or newer. The container image uses version 24. With [nvm](https://github.com/nvm-sh/nvm), run `nvm install 24`.
 
 ```bash
-
-# installs nvm (Node Version Manager)
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.0/install.sh | bash
-
-# download and install Node.js (you may need to restart the terminal)
-nvm install 22
-
-# verifies the right Node.js version is in the environment
-node -v # should print `v22.9.0`
-
-# verifies the right npm version is in the environment
-npm -v # should print `10.8.3`
-
+git clone https://github.com/00o-sh/jumpstart-apps.git
+cd jumpstart-apps/agora/main_ui/src
+npm install
+npm start
 ```
 
-## Initial Setup
+Then open one of the pages:
 
-- Clone the repo
+- http://localhost:3000
+- http://localhost:3000/storemanager
+- http://localhost:3000/maintenanceworker
+- http://localhost:3000/shopper
 
-    ```bash
+The other commands are:
 
-    git clone https://github.com/nabeelmsft/jumpstart-apps.git
+- `npm test`: runs the tests once.
+- `npm run build`: checks the types and writes the production build to the `build` folder.
 
-    ```
+## Settings
 
-- [Optional]Checkout the hypermarket-ui-changes-to-main_ui branch to get the latest updates
+The app reads its data from other services. Set their addresses as environment variables, or in a `.env.local` file, before `npm start`:
 
-    ```bash
-    git checkout hypermarket-ui-changes-to-main_ui
-    ```
+| Variable | Service |
+| --- | --- |
+| `REACT_APP_STORE_API_URL` | Store API: cameras and zones |
+| `REACT_APP_FOOTFALL_API` | Footfall AI API: camera images |
+| `REACT_APP_SIMULATOR_API_URL` | Data simulator: devices, inventory and checkouts |
+| `REACT_APP_CEREBRAL_API_URL` | Cerebral API: applications. With `npm start`, include the path, as in `http://<address>/Cerebral` |
+| `REACT_APP_CEREBRAL_WS_URL` | Cerebral chat |
 
-## Running the App
-
-- Browse to cloned repo. We want to make sure we are at the project folder (/jumpstart-apps/agora/main_ui/src)
-
-    ```bash
-    cd ~/jumpstart-apps/agora/main_ui/src
-
-    ```
-
-- Install dependencies
-
-    ```bash
-    npm install
-    ```
-
-- Building the app
-
-    ```bash
-    npm start
-    ```
-
-- Running the app: In the project directory, you can run:
-
-    ```bash
-    npm start
-    ```
-
-This runs the app in the development mode.
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-[Note]: Please make sure you have port 3000 open on your environment.
-
-- Links to look at latest pages
-
-http://localhost:3000/storemanager
-
-http://localhost:3000/maintenanceworker
-
-These links will work if you have running the app in your local machine. If you have deployed this app on a VM then please change the links accordlingly. For example, these are the links for VM that was use to test:
-
-http://172.179.236.100:3000/storemanager
-
-http://172.179.236.100:3000/maintenanceworker
-
+Don't set them when you build the container image. There, the app calls paths on its own server, and nginx passes them on to the addresses that you give the container in the same variables when it starts.
