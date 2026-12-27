@@ -1,6 +1,6 @@
 import { Stack, IStackTokens ,IStackProps, ITheme, IThemeRules, DefaultPalette, IconButton, IIconProps, IStackStyles } from "@fluentui/react";
 import { Avatar, Text,  tokens, makeStyles, shorthands, } from "@fluentui/react-components";
-import { SearchBox } from "@fluentui/react-search-preview";
+import { SearchBox } from "@fluentui/react-search";
 import { Dropdown, DropdownMenuItemType, IDropdownStyles, IDropdownOption } from '@fluentui/react/lib/Dropdown';
 
 export interface IHeaderProps {

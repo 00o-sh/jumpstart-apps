@@ -18,7 +18,7 @@ import {
     Text,
   } from "@fluentui/react-components";
 import MaintenanceZonesGrid from "./MaintenanceZonesGrid";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
   
   const useStyles = makeStyles({
     cardContainer: {
@@ -159,7 +159,7 @@ import { useNavigate } from "react-router-dom";
     const [posts, setPosts] = useState([]);    
     const [completeData, setCompleteData] = useState<ZoneCameraData[]>();
     var zonesCameras: ZoneCameraData[]=[];
-    var storeAPI = process.env.REACT_APP_STORE_API_URL || "/StoreApi";
+    var storeAPI = import.meta.env.REACT_APP_STORE_API_URL || "/StoreApi";
     useEffect(() => {
         fetch(`${storeAPI}/zones`)
           .then(response => response.json())

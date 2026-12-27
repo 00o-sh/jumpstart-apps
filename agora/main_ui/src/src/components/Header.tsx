@@ -1,6 +1,6 @@
 import { Stack, IStackProps, ITheme, IThemeRules, DefaultPalette, IconButton, IIconProps } from "@fluentui/react";
 import { Avatar, Text,  tokens, makeStyles, shorthands } from "@fluentui/react-components";
-import { SearchBox } from "@fluentui/react-search-preview";
+import { SearchBox } from "@fluentui/react-search";
 
 export interface IHeaderProps {
     themeRules?: IThemeRules;

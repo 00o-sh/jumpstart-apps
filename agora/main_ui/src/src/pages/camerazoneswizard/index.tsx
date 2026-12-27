@@ -12,7 +12,7 @@ import {
   Card,
   tokens
 } from "@fluentui/react-components";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import Header from '../../components/MaintenanceWorkerHeader';
 import SideMenu from "../../components/MaintenanceMenu";
 import Footer from '../../components/SuiteFooter';

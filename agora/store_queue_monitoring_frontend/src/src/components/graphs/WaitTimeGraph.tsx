@@ -10,7 +10,7 @@ import {
     Tooltip,
     Legend,
     Label,
-    TooltipProps,
+    TooltipContentProps,
 } from "recharts";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -29,7 +29,7 @@ const formatXAxis = (tickItem: string | number | Date) => {
     return dayjs(tickItem).utc().format("hh.mm A");
 };
 
-const CustomTooltip = (props: TooltipProps<any, string>) => {
+const CustomTooltip = (props: TooltipContentProps) => {
     const { active, payload, label } = props;
 
     if (active && payload && payload.length) {
@@ -132,7 +132,7 @@ function WaitTimeGraph(props: WaitTimeGraphProps) {
                 margin={{ top: 0, right: 20, bottom: -10, left: -15 }}
                 className="bg-secondary"
             >
-                <CartesianGrid strokeDasharray="0" vertical={false} horizAdvX={1} />
+                <CartesianGrid yAxisId="left" strokeDasharray="0" vertical={false} horizAdvX={1} />
                 <XAxis
                     dataKey="timestamp"
                     tickFormatter={formatXAxis}
@@ -153,8 +153,8 @@ function WaitTimeGraph(props: WaitTimeGraphProps) {
                         style={{ fontWeight: "500", fontSize: "0.75rem", fill: "#FFF", textAnchor: "middle" }}
                     />
                 </YAxis>
-                <Tooltip content={<CustomTooltip />} />
-                <Legend iconSize={0} wrapperStyle={{ fontSize: "0.8rem" }} />
+                <Tooltip content={CustomTooltip} />
+                <Legend itemSorter={null} iconSize={0} wrapperStyle={{ fontSize: "0.8rem" }} />
                 <Line
                     yAxisId="left"
                     name="Standard"

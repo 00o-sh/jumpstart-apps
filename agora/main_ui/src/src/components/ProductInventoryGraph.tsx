@@ -236,7 +236,10 @@ const ProductInventoryGraph = () => {
             yMaxValue={301}
             height={300}
             width={700}
-            xAxisTickCount={10}
+            xAxisTickCount={7}
+            dateLocalizeOptions={{ month: 'short', day: 'numeric' }}
+            roundedTicks={true}
+            margins={{ right: 40 }}
             allowMultipleShapesForPoints={true}
             enablePerfOptimization={true}
             yAxisTitle='Different categories of mail flow'

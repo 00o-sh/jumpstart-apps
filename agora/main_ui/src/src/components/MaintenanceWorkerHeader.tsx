@@ -1,7 +1,7 @@
 import { Stack, IStackTokens ,IStackProps, ITheme, IThemeRules, DefaultPalette, IconButton, IIconProps } from "@fluentui/react";
 import { Avatar, Text,  tokens, makeStyles, shorthands } from "@fluentui/react-components";
-import { SearchBox } from "@fluentui/react-search-preview";
-import { useNavigate } from "react-router-dom";
+import { SearchBox } from "@fluentui/react-search";
+import { useNavigate } from "react-router";
 
 export interface IHeaderProps {
     themeRules?: IThemeRules;
