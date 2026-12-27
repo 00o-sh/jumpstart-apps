@@ -24,7 +24,7 @@ import ActiveCart from '../../components/ActiveCart';
 import { IDropdownOption, IImageProps, IStackProps, IStackTokens, Stack,   PrimaryButton, Image, Text} from "@fluentui/react";
 import CerebralChatWithAudio from '../../components/Chatter';
 import type { ChatInputProps } from "@fluentui-copilot/react-chat-input";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import {
   Card,
   CardFooter,
@@ -447,7 +447,7 @@ const useStyles = makeStyles({
         onSave: () => void;
       }      
    
-    const ShopperProductDetail: React.FC<CartPanelProps> = ({ isOpen, onDismiss, onSave },props: Partial<DropdownProps>) => {
+    const ShopperProductDetail: React.FC<CartPanelProps> = ({ isOpen, onDismiss, onSave }) => {
         const styles = useStyles();
         const [isDrawerOpen, setIsDrawerOpen] = useState(false);        
         const toggleDrawer = () => {
@@ -634,7 +634,6 @@ const onCancelCerebralDrawer = () => {
                                                                         aria-labelledby={dropdownId}
                                                                         className={styles.dropdown}
                                                                         placeholder="Select weight"
-                                                                        {...props}
                                                                         >
                                                                         {options.map((option) => (
                                                                         <option key={option} value={option} disabled={option === "Ferret"}>

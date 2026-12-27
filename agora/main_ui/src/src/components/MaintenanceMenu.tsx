@@ -8,7 +8,7 @@ import {
   NavDrawerProps,
   NavItem,
   NavSectionHeader,
-} from "@fluentui/react-nav-preview";
+} from "@fluentui/react-nav";
 
 import {
   Tooltip,
@@ -48,7 +48,7 @@ export const MaintenanceMenu: React.FC<NavDrawerProps> = () => {
         open={true}
         type="inline"
         size="medium"
-        style={{ height: "96vh"}}
+        style={{ height: "96vh", width: "260px"}}
       >
         <NavDrawerHeader>{renderHamburgerWithToolTip()}</NavDrawerHeader>
         <NavDrawerBody>

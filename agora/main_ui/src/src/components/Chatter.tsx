@@ -230,7 +230,7 @@ export const CerebralChatWithAudio = (props: ChatInputProps) => {
   
   // Initialize Socket.IO connection
   React.useEffect(() => {
-    const serverUrl = process.env.REACT_APP_CEREBRAL_WS_URL || '/';
+    const serverUrl = import.meta.env.REACT_APP_CEREBRAL_WS_URL || '/';
     socketRef.current = io(serverUrl, {
       transports: ["websocket", "polling"],  // Ensures WebSocket is preferred
       reconnection: true,
@@ -310,7 +310,7 @@ export const CerebralChatWithAudio = (props: ChatInputProps) => {
 
     // Load RecordRTC script
     const script = document.createElement('script');
-    script.src = `${process.env.PUBLIC_URL}/RecordRTC.min.js`;
+    script.src = `/RecordRTC.min.js`;
     script.async = true;
     document.body.appendChild(script);
 
@@ -406,10 +406,10 @@ export const CerebralChatWithAudio = (props: ChatInputProps) => {
     try {
       const formData = new FormData();
       formData.append('audio_data', audioBlob, 'recording.wav');
-      formData.append('model', process.env.REACT_APP_CEREBRAL_STT_MODEL || 'azure');
+      formData.append('model', import.meta.env.REACT_APP_CEREBRAL_STT_MODEL || 'azure');
 
       const response = await fetch(
-        process.env.REACT_APP_CEREBRAL_STT_API_URL || '/Cerebral/api/stt',
+        import.meta.env.REACT_APP_CEREBRAL_STT_API_URL || '/Cerebral/api/stt',
         {
           method: 'POST',
           body: formData,

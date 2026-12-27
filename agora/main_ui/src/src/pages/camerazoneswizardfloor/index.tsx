@@ -29,7 +29,7 @@ import {
   DrawerRegular,
 } from "@fluentui/react-icons";
 import type { ToolbarProps } from "@fluentui/react-components";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import Header from '../../components/MaintenanceWorkerHeader';
 import Footer from '../../components/SuiteFooter';
 import SideMenu from "../../components/MaintenanceMenu";
@@ -271,8 +271,8 @@ interface CameraPanelProps {
   onSave: () => void;
 }
 const CamerasZonesWizardFloor: React.FC = () => {
-    var storeAPI = process.env.REACT_APP_STORE_API_URL || "/StoreApi";
-    var footfallAIAPI = process.env.REACT_APP_FOOTFALL_API || "/FootfallApi";
+    var storeAPI = import.meta.env.REACT_APP_STORE_API_URL || "/StoreApi";
+    var footfallAIAPI = import.meta.env.REACT_APP_FOOTFALL_API || "/FootfallApi";
     const styles = useStyles();
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
     const [isCerebralDrawerOpen, setIsCerebralDrawerOpen] = useState(false);

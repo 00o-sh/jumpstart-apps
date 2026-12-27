@@ -85,7 +85,6 @@ const NumberOfProductsManufacturedGraph = () => {
       { legend: 'Device 2', data: 54, color: getColorFromToken(DataVizPalette.color3) },  
     ];    
     const data: IChartProps = {
-      chartTitle: 'Donut chart custom callout example',
       chartData: points,
     };    
     return (

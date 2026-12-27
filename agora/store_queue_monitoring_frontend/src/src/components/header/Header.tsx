@@ -1,6 +1,6 @@
 import React from "react";
 import { IconAlert, IconLogo, IconProfile, bgWood } from "../../images";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import { getEnvVariable } from "../../helpers/EnvHelper";
 
 function Header() {

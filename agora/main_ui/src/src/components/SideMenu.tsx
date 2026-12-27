@@ -8,7 +8,7 @@ import {
   NavDrawerProps,
   NavItem,
   NavSectionHeader,
-} from "@fluentui/react-nav-preview";
+} from "@fluentui/react-nav";
 
 import {
   Tooltip,

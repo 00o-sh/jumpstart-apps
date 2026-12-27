@@ -512,7 +512,7 @@ const useStyles = makeStyles({
         onDismiss: () => void;
         onSave: () => void;
       }    
-    const ShopperReviewCart: React.FC<CartPanelProps> = ({ isOpen, onDismiss, onSave },props: Partial<DropdownProps>) => {
+    const ShopperReviewCart: React.FC<CartPanelProps> = ({ isOpen, onDismiss, onSave }) => {
         const [isDrawerOpen, setIsDrawerOpen] = useState(false);        
         const toggleDrawer = () => {
             setIsDrawerOpen(!isDrawerOpen);

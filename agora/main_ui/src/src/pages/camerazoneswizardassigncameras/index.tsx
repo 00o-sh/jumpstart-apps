@@ -13,7 +13,7 @@ import {
   tokens,
   Toolbar
 } from "@fluentui/react-components";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import Header from '../../components/MaintenanceWorkerHeader';
 import Footer from '../../components/SuiteFooter';
 import SideMenu from "../../components/MaintenanceMenu";

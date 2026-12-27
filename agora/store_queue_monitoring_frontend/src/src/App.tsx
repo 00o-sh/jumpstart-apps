@@ -1,4 +1,5 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
 import MonitoringPage from "./pages/MonitoringPage";
 import { GlobalProvider } from "./providers/GlobalContext";
 import ProductsPage from "./pages/ProductsPage";

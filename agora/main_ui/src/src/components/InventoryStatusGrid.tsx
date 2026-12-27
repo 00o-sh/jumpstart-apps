@@ -229,7 +229,7 @@ const useStyles = makeStyles({
 export const InventoryStatusGrid = () => {
   const defaultSelectedItems = React.useMemo(() => new Set([1]), []);
   const [data, setData] = useState([]);
-  const baseApiUrl = process.env.REACT_APP_SIMULATOR_API_URL || '/DataSimulator';
+  const baseApiUrl = import.meta.env.REACT_APP_SIMULATOR_API_URL || '/DataSimulator';
   useEffect(() => {
     fetch(baseApiUrl + '/api/v1/inventory')
       .then(response => response.json())

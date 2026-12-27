@@ -15,7 +15,7 @@ import {
   Input,
   Button,
 } from "@fluentui/react-components";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import Header from '../../components/ShopperHeader';
 import TopNav from '../../components/ShopperTopNav';
 import ShopperProdcutsInteraction from '../../components/ShopperProdcutsInteraction';
@@ -383,7 +383,7 @@ const useStyles = makeStyles({
         onSave: () => void;
       }    
       
-    const ShopperProducts: React.FC<CartPanelProps> = ({ isOpen, onDismiss, onSave },props: Partial<DropdownProps>) => {
+    const ShopperProducts: React.FC<CartPanelProps> = ({ isOpen, onDismiss, onSave }) => {
         const [isDrawerOpen, setIsDrawerOpen] = useState(false);        
         const toggleDrawer = () => {
             setIsDrawerOpen(!isDrawerOpen);
@@ -735,7 +735,6 @@ const onCancelCerebralDrawer = () => {
                                                                   aria-labelledby={dropdownId}
                                                                   className={styles.dropdown}
                                                                   placeholder="Select weight"
-                                                                  {...props}
                                                                   >
                                                                   {options.map((option) => (
                                                                   <option key={option} value={option} disabled={option === "Ferret"}>
