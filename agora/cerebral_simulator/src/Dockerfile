@@ -1,15 +1,16 @@
 # Use a base Python image
-FROM python:3.9-slim
+FROM python:3.14-slim
 
 RUN apt-get update && apt-get upgrade -y \
-    && apt-get install -y curl apt-transport-https gnupg2 \
-    && curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - \
-    && curl https://packages.microsoft.com/config/debian/11/prod.list > /etc/apt/sources.list.d/mssql-release.list
+    && apt-get install -y curl \
+    && curl -fsSL -o /tmp/packages-microsoft-prod.deb https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb \
+    && dpkg -i /tmp/packages-microsoft-prod.deb \
+    && rm /tmp/packages-microsoft-prod.deb
 
 RUN apt-get update \
     && ACCEPT_EULA=Y apt-get install -y msodbcsql18 \
     && ACCEPT_EULA=Y apt-get install -y mssql-tools18 \
-    && apt-get install -y unixodbc-dev \
+    && apt-get install -y unixodbc \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

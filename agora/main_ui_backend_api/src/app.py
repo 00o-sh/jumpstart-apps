@@ -1,26 +1,12 @@
 import os
 import json
 import asyncio
+from contextlib import asynccontextmanager
 import aiohttp
 import paho.mqtt.client as mqtt
 from fastapi import FastAPI, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from routers import cameras, zones, regions, hvacs
-
-app = FastAPI()
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins
-    allow_credentials=True,
-    allow_methods=["*"],  # Allows all methods
-    allow_headers=["*"],  # Allows all headers
-)
-
-app.include_router(cameras.router)
-app.include_router(zones.router)
-app.include_router(regions.router)
-app.include_router(hvacs.router)
 
 MQTT_BROKER = os.getenv("MQTT_BROKER", "test.mosquitto.org")
 MQTT_PORT = int(os.getenv("MQTT_PORT", 1883))
@@ -28,7 +14,7 @@ MQTT_TOPIC = os.getenv("MQTT_TOPIC", "Store/Cameras/PeopleCount")
 FOOTFALL_API = os.getenv("FOOTFALL_API", "http://localhost:5003/status")
 SI_API = os.getenv("SI_API", "http://localhost:5001/status")
 
-mqtt_client = mqtt.Client()
+mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 
 async def generate_cameras_data():
     try:
@@ -58,10 +44,27 @@ async def footfall_task():
         await generate_cameras_data()
         await asyncio.sleep(10)
 
-@app.on_event("startup")
-async def startup_event():
+@asynccontextmanager
+async def lifespan(app):
     mqtt_client.connect(MQTT_BROKER, MQTT_PORT, 60)
-    asyncio.create_task(footfall_task())
+    task = asyncio.create_task(footfall_task())
+    yield
+    task.cancel()
+
+app = FastAPI(lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods
+    allow_headers=["*"],  # Allows all headers
+)
+
+app.include_router(cameras.router)
+app.include_router(zones.router)
+app.include_router(regions.router)
+app.include_router(hvacs.router)
 
 if __name__ == "__main__":
     import uvicorn

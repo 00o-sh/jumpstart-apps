@@ -8,8 +8,8 @@ RUN $newPath = ('C:\nodejs;{0}\Yarn\bin;{1}' -f $env:LOCALAPPDATA, $env:PATH); \
 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine)
 # doing this first to share cache across versions more aggressively
 
-ENV NODE_VERSION 18.14.0
-ENV NODE_SHA256 2e8f00da72f6bd993e3b980ff844b948baf936e1e67e3694a7a3e5f6f7c9beb4
+ENV NODE_VERSION 24.24.0
+ENV NODE_SHA256 97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc
 
 RUN $url = ('https://nodejs.org/dist/v{0}/node-v{0}-win-x64.zip' -f $env:NODE_VERSION); \
 	Write-Host ('Downloading {0} ...' -f $url); \
@@ -34,7 +34,7 @@ RUN $url = ('https://nodejs.org/dist/v{0}/node-v{0}-win-x64.zip' -f $env:NODE_VE
 	\
 	Write-Host 'Complete.'
 
-ENV YARN_VERSION 1.22.17
+ENV YARN_VERSION 1.22.22
 
 # "It is recommended to install Yarn through the npm package manager" (https://classic.yarnpkg.com/en/docs/install)
 RUN Write-Host 'Installing "yarn" ...'; \

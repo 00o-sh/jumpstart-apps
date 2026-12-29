@@ -31,16 +31,16 @@ topic4 = "topic/assemblylineInfluxDb"
 # Create MQTT clients for each topic
 # UPDATE DERIVATED POF NEW PAHO LIB
 client_id1 = f'python-mqtt-{random.randint(0, 1000)}'
-client1 = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, client_id1)
+client1 = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id1)
 
 client_id2 = f'python-mqtt-{random.randint(0, 1000)}'
-client2 = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, client_id2)
+client2 = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id2)
 
 client_id3 = f'python-mqtt-{random.randint(0, 1000)}'
-client3 = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, client_id3)
+client3 = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id3)
 
 client_id4 = f'python-mqtt-{random.randint(0, 1000)}'
-client4 = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, client_id4)
+client4 = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id4)
 
 # Connect to the MQTT broker for each client
 client1.connect(broker_address, broker_port)

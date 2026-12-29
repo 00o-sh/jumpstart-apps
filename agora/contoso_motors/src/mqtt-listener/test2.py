@@ -44,8 +44,8 @@ def flatten_json(y):
     return out
 
 # Callback when the client receives a CONNACK response from the server
-def on_connect(client, userdata, flags, rc):
-    print(f"Connected with result code {rc}")
+def on_connect(client, userdata, flags, reason_code, properties):
+    print(f"Connected with result code {reason_code}")
     # Subscribe to the topics
     client.subscribe([(mqtt_topic1, 0), (mqtt_topic2, 0), (mqtt_topic3, 0)])
 
@@ -139,7 +139,7 @@ def write_single_data_point(measurement_name, data, timestamp):
 
 def main():
     client_id = f'python-mqtt-{random.randint(0, 1000)}'
-    client_mqtt = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, client_id)
+    client_mqtt = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id)
 
     client_mqtt.on_connect = on_connect
     client_mqtt.on_message = on_message

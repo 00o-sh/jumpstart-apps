@@ -31,7 +31,7 @@ class Topic(ABC):
         print(f"Broker: {self.broker_url} ...")
         print(f"Port: {self.broker_port} ...")
         # Specify the callback API version for compatibility with paho-mqtt version 2.0+
-        self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, self.topic_url, clean_session=True, transport="tcp")
+        self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, self.topic_url, clean_session=True, transport="tcp")
         self.client.on_publish = self.on_publish
         self.client.username_pw_set(self.username, self.password)
         self.client.connect(self.broker_url, self.broker_port)
@@ -48,7 +48,7 @@ class Topic(ABC):
             self.client.loop_stop()
             self.client.disconnect()
 
-    def on_publish(self, client, userdata, result) -> None:
+    def on_publish(self, client, userdata, mid, reason_code, properties) -> None:
         """Callback triggered when a message is published."""
         print(f'[{time.strftime("%H:%M:%S")}] Data published on: {self.topic_url}')
 

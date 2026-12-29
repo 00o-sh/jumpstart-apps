@@ -4,11 +4,11 @@ import cv2
 import numpy as np
 from queue import Queue
 import threading
-from ultralytics.solutions import ObjectCounter
+from region_counter import RegionCounter
 from video_capture import VideoCapture
 
 class VideoProcessor:
-    def __init__(self, url, index, model, name, skip_fps, debug=False, x1=0, y1=0, w=0, h=0, ):
+    def __init__(self, url, index, model_path, device, name, skip_fps, debug=False, x1=0, y1=0, w=0, h=0, ):
         self.url = url
         self.index = index
         self.processed_frame_queue = Queue(maxsize=10)
@@ -26,26 +26,19 @@ class VideoProcessor:
         ]
         self.process_thread = None
         self.running = False
-        self.model = model
-        self.classes_to_count = [0]  # person is class 0 in the COCO dataset
+        self.model_path = model_path
+        self.device = device
         self.last_activity = time.time()
         self.inactivity_threshold = 30  # 30 seconds
         self.debug = debug
-        self.last_reset = time.time()
-
-        if any(point != (0, 0) for point in self.line_points):
-            self.initialize_counter()
+        self.last_reset = 0
 
     def initialize_counter(self):
-        self.counter = ObjectCounter(
-            view_img=False,
-            reg_pts=self.line_points,
-            names=self.model.names,
-            draw_tracks=self.debug,
-            line_thickness=1 if self.debug else 0,
-            view_in_counts=self.debug,
-            view_out_counts=self.debug
-        )
+        # Each video needs its own model, because the model remembers the people it is tracking
+        if self.counter is None:
+            self.counter = RegionCounter(self.model_path, self.device, self.line_points, self.debug)
+        else:
+            self.counter.reset(self.line_points, self.debug)
         self.last_reset = time.time()
 
     def update_debug(self, debug):
@@ -54,7 +47,7 @@ class VideoProcessor:
     def get_current_count(self):
         if self.counter is None:
             return 0
-        return self.counter.out_counts
+        return self.counter.out_count
     
     def get_line_points(self):
         return self.line_points
@@ -85,9 +78,6 @@ class VideoProcessor:
         if self.vs:
             self.vs.stop()
 
-        if self.enable_saving and self.video_creation_thread:
-            self.video_creation_thread.join()
-            
         print(f"Stopped processing thread for video {self.name}")
 
     def process_frames(self):
@@ -96,9 +86,9 @@ class VideoProcessor:
         last_time = time.time()
         while self.running:
             frame, success = self.vs.read()
-            original_frame = frame.copy()
             if not success:
                 continue
+            original_frame = frame.copy()
 
             frame_count += 1
             current_time = time.time()
@@ -114,13 +104,12 @@ class VideoProcessor:
                 processed_frame = frame
             else:
                 start_time = time.time()
-                tracks = self.model.track(frame, persist=True, classes=self.classes_to_count, verbose=False)
 
-                # Rese to avoid keeping history
+                # Reset to avoid keeping history, and to pick up a changed region
                 if time.time() - self.last_reset > 5:
                     self.initialize_counter()
 
-                processed_frame = self.counter.start_counting(frame, tracks)
+                processed_frame = self.counter.process(frame).plot_im
 
                 processing_time = (time.time() - start_time) * 1000
                 processing_times.append(processing_time)
@@ -133,7 +122,7 @@ class VideoProcessor:
 
             if not self.processed_frame_queue.full():
                 if self.debug:
-                    self.processed_frame_queue.put(frame)
+                    self.processed_frame_queue.put(processed_frame)
                 else:
                     self.processed_frame_queue.put(original_frame)
 
@@ -159,7 +148,7 @@ class VideoProcessor:
             self.line_points = [
                 (x1, y1), (x1 + w, y1), (x1 + w, y1 + h), (x1, y1 + h), (x1, y1)
             ]
-            self.initialize_counter()
+            self.last_reset = 0
         return "Line updated successfully"
 
     def get_frame(self):

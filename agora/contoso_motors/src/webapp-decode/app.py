@@ -255,5 +255,3 @@ if __name__ == '__main__':
     config = reload_config()
     app.run(debug=False, host="0.0.0.0", port=5001)
 
-# Release the video capture object and close all windows
-cv2.destroyAllWindows()

@@ -16,7 +16,7 @@ from prometheus_client import start_http_server, Gauge, Counter, Summary
 from prometheus_client.exposition import generate_latest
 from prometheus_client.core import CollectorRegistry
 from flask import Flask, Response, jsonify
-from flasgger import Swagger, swag_from
+from api_docs import register_api_docs, swag_from
 
 from store_simulator import run_store_simulator, StoreSimulator, ProductInventory
 from flask_cors import CORS  # Import CORS
@@ -115,7 +115,7 @@ EQUIPMENT_TYPES = ["Refrigerator", "Scale", "POS", "SmartShelf", "HVAC", "Lighti
 # Flask app and Swagger initialization
 app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*", "methods": ["GET", "POST", "PUT"]}})
-swagger = Swagger(app)
+register_api_docs(app)
 
 # Store metrics data in memory
 devices_metrics = {}
@@ -538,7 +538,6 @@ app.config['SWAGGER'] = {
     'title': 'IoT Device Simulator API',
     'description': 'API for accessing IoT device metrics and status',
     'version': '1.0.0',
-    'uiversion': 3,
     'tags': [
         {
             'name': 'Devices',
@@ -548,18 +547,7 @@ app.config['SWAGGER'] = {
             'name': 'Metrics',
             'description': 'Operations related to device metrics'
         }
-    ],
-    'specs': [
-        {
-            'endpoint': 'apispec',
-            'route': '/apispec.json',
-            'rule_filter': lambda rule: True,  # all in
-            'model_filter': lambda tag: True,  # all in
-        }
-    ],
-    'static_url_path': '/flasgger_static',
-    'swagger_ui': True,
-    'specs_route': '/apidocs/'
+    ]
 }
 
 @app.route('/api/v1/orders/recent', methods=['GET'])
@@ -928,7 +916,7 @@ def init_mqtt():
         try:
             # Connect to MQTT Broker
             client_id1 = f'python-mqtt-{random.randint(0, 1000)}'
-            mqtt_client = mqtt.Client()
+            mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
             mqtt_client.connect(MQTT_BROKER, MQTT_PORT)
             mqtt_client.loop_start()
             logger.info("Successfully connected to MQTT broker")

@@ -1,15 +1,15 @@
 # Use a base Python image
-FROM mcr.microsoft.com/cbl-mariner/base/python:3
+FROM python:3.14-slim
 
 # Copy application files to the container
 WORKDIR /usr/src/app
 
-# Install necessary dependencies
-USER root
-RUN tdnf install -y mesa-libGL glib2
+# Install the system libraries that OpenCV needs
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0t64 \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./
-RUN pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+RUN pip install torch torchvision
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
@@ -18,4 +18,4 @@ COPY . .
 EXPOSE 5000
 
 # Run main.py when the container launches
-CMD ["/usr/bin/python3", "app.py"]
+CMD ["python3", "app.py"]

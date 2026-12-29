@@ -3,7 +3,6 @@ import time
 import cv2
 from flask import Flask, render_template, Response, request
 from flask_cors import CORS
-from ultralytics import YOLO
 import torch
 import json
 from video_processor import VideoProcessor
@@ -21,11 +20,9 @@ CORS(app, resources={r"/*": {"origins": "*", "methods": ["GET", "POST", "PUT"]}}
 
 # Global variables
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-det_model = YOLO(MODEL_PATH).to(device)
 
 print(f"Model: {MODEL_PATH}")
 print(f"Using device: {device}")
-print(f"Model loaded on: {next(det_model.model.parameters()).device}")
 
 video_processors = {}
 
@@ -35,7 +32,7 @@ def get_or_create_processor(camera_name, data):
         x1, y1, w, h = data['x'], data['y'], data['w'], data['h']
         debug = bool(data['debug'])
         video_url = data['video_url']
-        video_processors[camera_name] = VideoProcessor(video_url, index, det_model, camera_name, PROCESSOR_SKIP_FPS, debug, x1, y1, w, h)
+        video_processors[camera_name] = VideoProcessor(video_url, index, MODEL_PATH, device, camera_name, PROCESSOR_SKIP_FPS, debug, x1, y1, w, h)
     else:
         video_processors[camera_name].update_debug(bool(data['debug']))
         video_processors[camera_name].update_line(data['x'], data['y'], data['w'], data['h'])

@@ -1,22 +1,18 @@
 # Use the official Python image
-FROM python:3.9-slim
+FROM python:3.14-slim
 
 # Install Tini, Supervisor, and other required packages
 RUN apt-get update && apt-get install -y --no-install-recommends \
     supervisor \
-    libmagic1 \
-    git-lfs \
+    ffmpeg \
     unixodbc \
-    unixodbc-dev \
-    freetds-dev \
     freetds-bin \
     tdsodbc \
     wget \
     curl \
-    apt-transport-https \
-    gnupg2 \
-    && curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - \
-    && curl https://packages.microsoft.com/config/debian/11/prod.list > /etc/apt/sources.list.d/mssql-release.list \
+    && curl -fsSL -o /tmp/packages-microsoft-prod.deb https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb \
+    && dpkg -i /tmp/packages-microsoft-prod.deb \
+    && rm /tmp/packages-microsoft-prod.deb \
     && apt-get update \
     && ACCEPT_EULA=Y apt-get install -y msodbcsql18 \
     && ACCEPT_EULA=Y apt-get install -y mssql-tools18 \

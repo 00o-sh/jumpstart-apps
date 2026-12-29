@@ -200,4 +200,3 @@ if __name__ == '__main__':
  
 # release the video stream pointer
 cap.release()
-cv2.destroyAllWindows()

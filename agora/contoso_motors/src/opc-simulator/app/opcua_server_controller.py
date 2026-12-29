@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from math import ceil
 from time import time
 from threading import Event
@@ -60,7 +60,7 @@ class OpcUaServerController:
         update_list = self.record_replay.read_frame(device)
         if self.record_replay.replay_completed:
             self.stop()
-        return update_list, datetime.now()
+        return update_list, datetime.now(timezone.utc)
 
     async def on_server_created(self, _: DiOpcUaServer):
         await asyncio.sleep(0)

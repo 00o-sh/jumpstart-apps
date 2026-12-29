@@ -38,8 +38,8 @@ RUN mkdir -p c:\app
 WORKDIR  c:\\app
 
 # Install app dependencies
-COPY package.json c:\\app
-RUN npm install
+COPY package.json package-lock.json c:\\app\\
+RUN npm ci --omit=dev
 
 # Bundle app source
 COPY . c:\\app

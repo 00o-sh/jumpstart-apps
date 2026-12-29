@@ -26,15 +26,15 @@ async def test_can_instantiate_device():
         assert config["Server"]["CustomNamespace"] in namespaces
 
         # Check device property serial number matches the expected value
-        device_instance_node = await di_server.server.nodes.objects.get_child("Device1")
-        serial_number_node = await device_instance_node.get_child("2:SerialNumber")
+        device_instance_node = await di_server.server.nodes.objects.get_child_from_string("/Device1")
+        serial_number_node = await device_instance_node.get_child_from_string("/2:SerialNumber")
         serial_number_value = await serial_number_node.read_value()
         assert serial_number_value == "42424242"
 
         # Check instantiated device has device type initialized properties
-        parameter_set_node = await device_instance_node.get_child("3:ParameterSet")
+        parameter_set_node = await device_instance_node.get_child_from_string("/3:ParameterSet")
         for var_def in config["DeviceTypes"][0]["Variables"]:
-            var_node = await parameter_set_node.get_child(f'3:{var_def["Name"]}')
+            var_node = await parameter_set_node.get_child_from_string(f'/3:{var_def["Name"]}')
             var_val = await var_node.read_value()
             assert var_def["Value"] == var_val
 

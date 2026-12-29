@@ -1,6 +1,6 @@
 # Queue Monitoring Backend
 
-This repository contains the code for a .NET 8 web application that manages products and checkout history using the ASP.NET Core framework.
+This repository contains the code for a .NET 11 web application that manages products and checkout history using the ASP.NET Core framework.
 
 ## Overview
 
@@ -14,7 +14,7 @@ A `DataGenerator` class is used by the `TimedHostedService` to generate data. Th
 
 To run this application, you will need to have the following dependencies installed:
 
-- .NET 8 SDK
+- .NET 11 SDK
 - PostgreSQL database
 
 You will also need to set up the necessary configuration values for connecting to the database.

@@ -1,5 +1,5 @@
 # Use a base Python image
-FROM mcr.microsoft.com/cbl-mariner/base/python:3
+FROM python:3.14-slim
 
 # Copy application files to the container
 WORKDIR /usr/src/app
@@ -9,4 +9,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-CMD [ "/usr/bin/python3", "cloudsync.py"]
+CMD [ "python3", "cloudsync.py"]

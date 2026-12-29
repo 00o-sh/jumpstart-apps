@@ -13,4 +13,4 @@ psql -h $DATABASE_HOST -U $DATABASE_USER -d $DATABASE_NAME -f initdb.sql
 echo "Initialization complete."
 
 echo "Starting Python application..."
-exec /usr/bin/python3 app.py
+exec python3 app.py

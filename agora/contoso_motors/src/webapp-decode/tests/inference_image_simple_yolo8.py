@@ -2,7 +2,7 @@ import argparse
 
 import cv2
 import numpy as np
-from ovmsclient import make_grpc_client
+from ovms_client import make_grpc_client
 from tabulate import tabulate
 
 classNames = ['helmet','head','person']

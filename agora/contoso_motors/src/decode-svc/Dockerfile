@@ -1,6 +1,5 @@
 # Use an official Python runtime as a parent image
-#FROM python:3.9-slim
-FROM ultralytics/ultralytics:latest
+FROM ultralytics/ultralytics:8.4.265
 
 # Set the working directory in the container to /app
 WORKDIR /app
@@ -11,8 +10,7 @@ COPY . /app
 #RUN mkdir /app/frames
 
 # Install any needed packages specified in requirements.txt
-#RUN pip install -r requirements.txt
-RUN pip3 install Flask==3.0.2
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Make port 80 available to the world outside this container
 EXPOSE 80
