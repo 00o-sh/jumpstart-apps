@@ -6,10 +6,8 @@ pylint
 pytest
 pytest-asyncio
 
-flake8 
-pytest-azurepipelines 
-pytest-cov 
-pylint
+flake8
+pytest-cov
 # package distribution
 # wheel
 # twine

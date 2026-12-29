@@ -5,9 +5,9 @@ import logging
 from typing import List, Optional, Dict, Any
 import chromadb
 import tempfile
-from langchain.document_loaders import PyPDFLoader, TextLoader, DirectoryLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from dotenv import load_dotenv
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from pypdf import PdfReader
 
 # Load environment variables
 #load_dotenv()
@@ -183,16 +183,18 @@ class DocumentIndexer:
             # Load document based on file type
             if file_extension == '.pdf':
                 logger.info(f"Loading PDF document: {file_path}")
-                loader = PyPDFLoader(file_path)
+                documents = [
+                    Document(page_content=page.extract_text(), metadata={"source": file_path, "page": number})
+                    for number, page in enumerate(PdfReader(file_path).pages)
+                ]
             elif file_extension in ['.txt', '.md']:
                 logger.info(f"Loading text document: {file_path}")
-                loader = TextLoader(file_path, encoding='utf-8')
+                with open(file_path, encoding='utf-8') as text_file:
+                    documents = [Document(page_content=text_file.read(), metadata={"source": file_path})]
             else:
                 logger.warning(f"Unsupported file type: {file_extension}")
                 return []
 
-            # Load and split document
-            documents = loader.load()
             if VERBOSE:
                 logger.debug(f"Document loaded successfully: {len(documents)} pages")
             

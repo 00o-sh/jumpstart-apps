@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 import threading
 from queue import Queue
-from openvino.runtime import Core
+from openvino import Core
 import hashlib
 from scipy.spatial.distance import cosine
 from collections import defaultdict
@@ -228,7 +228,7 @@ class VideoProcessor:
             person_image = cv2.resize(person_image, (self.age_width, self.age_height))
             person_image = np.expand_dims(person_image.transpose(2, 0, 1), 0)
             outputs = self.age_compiled_model([person_image])
-            age = int(outputs[self.age_output_layer][0][0] * 100)
+            age = int(outputs[self.age_output_layer].item(0) * 100)
             return age
         except Exception as e:
             print(f"Age extraction error: {e}")

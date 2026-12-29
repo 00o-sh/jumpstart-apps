@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import logging
 import os.path
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from asyncua import ua, Server, Node
@@ -29,11 +29,10 @@ class NodeCollection:
         return self.nodes_by_display_name[name]
 
     @classmethod
-    async def create(cls, server: Server, node_ids: List[ua.NodeId]):
+    async def create(cls, nodes: List[Node]):
         nodes_by_browse_name = {}
         nodes_by_display_name = {}
-        for node_id in node_ids:
-            node = server.get_node(node_id)
+        for node in nodes:
             attrs = await node.read_attributes(
                 [
                     ua.AttributeIds.DisplayName,
@@ -110,13 +109,13 @@ class Device:
             parent_node,
             dev_type.node,
             nodeid=dev_nodeid,
-            bname=name,
+            bname=ua.QualifiedName.from_string(name),
             dname=ua.LocalizedText(name),
-            idx=dev_type.ns_idx,
+            ns=dev_type.ns_idx,
             instantiate_optional=False,
         )
 
-        dev_instance_nodes = await NodeCollection.create(dev_type.server, device_nodes)
+        dev_instance_nodes = await NodeCollection.create(device_nodes)
 
         # set properties of this device instance
         for prop in dev_info.get("Properties", []):
@@ -124,12 +123,13 @@ class Device:
             prop_value = prop["Value"]
             property_node = dev_instance_nodes.get_by_display_name(prop_name)
             prop_type = prop.get("Type")
+            var_type = None
             if prop_type is not None:
                 if prop_type == "LocalizedText":
                     prop_value = ua.LocalizedText(prop_value["Text"], prop_value["Locale"])
                 else:
-                    prop_value = ua.Variant(prop_value, ua.VariantType[prop_type])
-            await property_node.write_value(prop_value)
+                    var_type = ua.VariantType[prop_type]
+            await property_node.write_value(prop_value, var_type)
         return cls(dev_instance_nodes, name, dev_type)
 
     def update_variable(
@@ -137,18 +137,19 @@ class Device:
         var_name: str,
         new_val: Any,
         is_good: bool = True,
-        timestamp=datetime.utcnow(),
+        timestamp: datetime | None = None,
     ):
+        now = datetime.now(timezone.utc)
         var_type = self.device_type.var_types[var_name]
         var_node = self.nodes.get_by_display_name(var_name)
         code = ua.StatusCodes.Good if is_good else ua.StatusCodes.BadDataUnavailable
         dv = ua.DataValue(
             ua.Variant(new_val, var_type),
             ua.StatusCode(code),
-            ServerTimestamp=datetime.utcnow(),
-            SourceTimestamp=timestamp,
+            ServerTimestamp=now,
+            SourceTimestamp=timestamp or now,
         )
-        return var_node.write_value(dv)
+        return var_node.write_data_value(dv)
 
 
 class DiOpcUaServer:
@@ -171,7 +172,7 @@ class DiOpcUaServer:
         this_dir = os.path.dirname(os.path.realpath(__file__))
         di_model_path = os.path.join(this_dir, "Opc.Ua.Di.NodeSet2.xml")
         di_node_ids = await server.import_xml(di_model_path)
-        di = await NodeCollection.create(server, di_node_ids)
+        di = await NodeCollection.create([server.get_node(node_id) for node_id in di_node_ids])
 
         # add a custom namespace for our nodes
         info = self.config.get("Server", {})

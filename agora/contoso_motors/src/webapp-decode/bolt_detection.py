@@ -2,7 +2,7 @@ import math
 from math import atan2
 import cv2
 import numpy as np
-from ovmsclient import make_grpc_client
+from ovms_client import make_grpc_client
 
 # GLOBAL Variables
 OBJECT_AREA_MIN = 9000
@@ -307,5 +307,4 @@ class BoltDetection:
     def __del__(self):
         print("Releasing resources...")
         self.cap.release()
-        cv2.destroyAllWindows()
         print("Released video capture and destroyed all windows.")

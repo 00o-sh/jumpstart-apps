@@ -10,7 +10,7 @@ broker_port = 1883  # MQTT broker port (default is 1883)
 topic = "test/topic"  # Replace with the topic you want to publish to
 
 # Create an MQTT client
-client = mqtt.Client()
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 
 # Connect to the MQTT broker
 client.connect(broker_address, broker_port)

@@ -1,14 +1,14 @@
 ﻿# build environment
-FROM mcr.microsoft.com/azurelinux/base/nodejs:24 as build
+FROM mcr.microsoft.com/azurelinux/base/nodejs:24 AS build
 WORKDIR /app
 COPY . .
 RUN npm ci
 RUN npm run build
 
 # production environment
-FROM mcr.microsoft.com/cbl-mariner/base/nginx:1
+FROM mcr.microsoft.com/azurelinux/base/nginx:1
 
-RUN tdnf install awk -y 
+RUN tdnf install -y gawk
 
 RUN mkdir -p /usr/share/nginx/html
 COPY .env /usr/share/nginx/html

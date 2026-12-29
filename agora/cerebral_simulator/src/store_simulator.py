@@ -144,7 +144,7 @@ class StoreSimulator:
     def init_mqtt(self):
         """Initialize MQTT connection"""
         try:
-            self.mqtt_client = mqtt.Client()
+            self.mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
             self.mqtt_client.connect(self.MQTT_BROKER, self.MQTT_PORT)
             self.mqtt_client.loop_start()
             self.logger.info("Successfully connected to MQTT broker")

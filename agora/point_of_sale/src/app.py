@@ -6,7 +6,6 @@ import psycopg2
 import json
 from datetime import datetime
 from flask import Flask, render_template, Response, request, session, redirect, url_for, jsonify
-from flask_session import Session
 
 # Load environment variables
 storeid = os.environ.get('STORE_ID', 0)
@@ -15,9 +14,6 @@ store_location = os.environ.get('STORE_LOCATION', "")
 # Flask app setup
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
-app.config['SESSION_PERMANENT'] = False
-app.config['SESSION_TYPE'] = 'filesystem'
-Session(app)
 
 # Set variables for Jinja templates
 app.config['HOLIDAY_BANNER'] = os.environ.get('HOLIDAY_BANNER', 'False').lower() == 'true'
@@ -167,6 +163,7 @@ def add_to_cart():
             break
     else:
         session['cart'].append(item)
+    session.modified = True  # changes inside the list are not noticed by themselves
 
     return jsonify(session['cart'])
 

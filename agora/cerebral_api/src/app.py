@@ -21,12 +21,8 @@ from SpeechToText import STT
 from indexer import DocumentIndexer
 import onnxruntime_genai as og
 
-from langchain_openai import ChatOpenAI
-from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import SentenceTransformerEmbeddings
-from langchain_core.output_parsers import StrOutputParser
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.runnables import RunnableParallel, RunnablePassthrough
+from langchain_chroma import Chroma
+from langchain_huggingface import HuggingFaceEmbeddings
 
 import atexit
 from indexer import cleanup_temp_dirs
@@ -122,7 +118,7 @@ class RAGAssistant:
             logger.info("Initializing RAG Assistant...")
 
             # Initialize embeddings
-            self.embeddings = SentenceTransformerEmbeddings(
+            self.embeddings = HuggingFaceEmbeddings(
                 model_name='all-MiniLM-L6-v2',
                 cache_folder=os.path.join(PERSIST_DIRECTORY, 'embeddings_cache')
             )
@@ -220,8 +216,8 @@ class RAGAssistant:
             input_tokens = self.tokenizer.encode(prompt)
             params = og.GeneratorParams(self.model)
             params.set_search_options(**self.search_options)
-            params.input_ids = input_tokens
             generator = og.Generator(self.model, params)
+            generator.append_tokens(input_tokens)
 
             try:
                 generated_text = ""
@@ -233,7 +229,6 @@ class RAGAssistant:
                         socketio.emit('status', {'message': 'Still generating...'}, room=sid)
                         last_update = current_time
 
-                    generator.compute_logits()
                     generator.generate_next_token()
                     
                     new_token = generator.get_next_tokens()[0]
@@ -355,14 +350,13 @@ class RAGAssistant:
             input_tokens = self.tokenizer.encode(prompt)
             params = og.GeneratorParams(self.model)
             params.set_search_options(**self.search_options)
-            params.input_ids = input_tokens
-            
+
             generator = og.Generator(self.model, params)
+            generator.append_tokens(input_tokens)
             generated_text = ""
 
             try:
                 while not generator.is_done():
-                    generator.compute_logits()
                     generator.generate_next_token()
                     
                     new_token = generator.get_next_tokens()[0]
@@ -1001,7 +995,7 @@ class SttDecode(Resource):
 
             print(f"Recognizing audio with model: {model}")
             if model == 'whisper':
-                result = stt.recognize_with_whisper(audio_file_path)
+                return stt.recognize_with_whisper(audio_file_path)
             else:
                 result = stt.recognize_with_azure(audio_file_path)
             

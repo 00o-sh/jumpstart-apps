@@ -1,55 +1,24 @@
-# Web Framework and extensions
-Flask
-Flask-Session
-Flask-CORS
-Flask-RESTx
-Flask-SocketIO
-jsonify
-
-# WebSocket handler
-eventlet
-
-# Cache and Database
-redis
-influxdb-client
-pyodbc
-chromadb==0.4.22
-
-# Data Visualization and Processing
-plotly
-kaleido
-numpy==1.24.3
-pandas==2.1.4
-
-# Azure and OpenAI Integration
-openai
-azure-cognitiveservices-speech
-whisper
-
-# LangChain and Document Processing
-langchain-core
-langchain-community
-langchain
-langchain-openai==0.2.6
-
-python-magic==0.4.27
-pypdf==4.0.1
-
-# Machine Learning and AI Processing
-tensorflow-text==2.14.0
-tensorflow-hub==0.15.0
-onnxruntime-genai
-huggingface-hub[cli]
-
+# Web framework and extensions
+Flask==3.1.3
+Flask-Cors==6.0.5
+flask-restx==1.3.2
+Flask-SocketIO==5.7.3
+# Databases
+influxdb-client==1.50.0
+pyodbc==5.5.0
+chromadb==1.5.9
+# Azure and OpenAI
+openai==3.76.1
+azure-cognitiveservices-speech==1.53.2
+# Documents and search
+langchain-core==1.9.7
+langchain-text-splitters==1.2.0
+langchain-chroma==1.2.0
+langchain-huggingface==1.3.0
+pypdf==7.4.2
+# Local models
+onnxruntime-genai==0.20.0
+sentence-transformers==6.3.0
+transformers==5.27.1
 # Utilities
-python-dotenv==1.0.0
-tqdm==4.66.3
-prometheus_client
-fastapi==0.109.0
-uvicorn
-
-
-simsimd
-
-langchain 
-sentence-transformers
+python-dotenv==1.2.5

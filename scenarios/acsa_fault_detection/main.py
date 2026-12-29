@@ -221,7 +221,6 @@ def flaw_detection(base_dir = acsa_storage):
         yield (b'--frame\r\n'
               b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
 
-    cv2.destroyAllWindows()
     cap.release()
 
 def get_orientation(contours):
@@ -473,4 +472,3 @@ if __name__ == '__main__':
 
 # release the video stream pointer
 cap.release()
-cv2.destroyAllWindows()

@@ -1,7 +1,7 @@
 import os
 from flask import Flask, render_template, Response, request, jsonify
 import cv2
-from openvino.runtime import Core, get_version as ov_get_version
+from openvino import Core, get_version as ov_get_version
 from video_processor import VideoProcessor
 import time
 import json

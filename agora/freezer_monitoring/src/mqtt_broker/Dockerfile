@@ -1,4 +1,4 @@
-FROM eclipse-mosquitto
+FROM eclipse-mosquitto:2
 
 COPY mosquitto.conf /mosquitto.conf
 COPY DigiCertGlobalRootG2.crt.pem /DigiCertGlobalRootG2.crt.pem

@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import json
 import time
-from ovmsclient import make_grpc_client
+from ovms_client import make_grpc_client
 from tabulate import tabulate
 import os
 import datetime
@@ -97,7 +97,6 @@ class WeldPorosity:
     def __del__(self):
         print("Releasing resources...")
         self.cap.release()
-        cv2.destroyAllWindows()
         print("Released video capture and destroyed all windows.")
 
 if __name__ == "__main__":

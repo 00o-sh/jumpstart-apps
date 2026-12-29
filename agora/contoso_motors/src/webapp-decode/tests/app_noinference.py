@@ -76,4 +76,3 @@ if __name__ == '__main__':
 
 # Release the video capture object and close all windows
 camera.release()
-cv2.destroyAllWindows()

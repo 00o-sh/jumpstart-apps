@@ -95,8 +95,8 @@ services:
       - sh
       - -c
       - |
-        pip install -U "huggingface_hub[cli]"
-        huggingface-cli download microsoft/Phi-3-mini-4k-instruct-onnx \
+        pip install -U huggingface_hub
+        hf download microsoft/Phi-3-mini-4k-instruct-onnx \
         --include "cpu_and_mobile/cpu-int4-rtn-block-32-acc-level-4/*" \
         --local-dir /app/models
         if [ ! -d "/app/models/phi3" ]; then

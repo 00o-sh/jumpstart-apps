@@ -1,5 +1,4 @@
-# To use the latest python version in Mariner, use the following FROM instruction.
-FROM mcr.microsoft.com/cbl-mariner/base/python:3
+FROM python:3.14-slim
 
 # Create app directory. Replace this with your desired work directory e.g., /app.
 WORKDIR /usr/src/app
@@ -9,4 +8,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-ENTRYPOINT [ "/usr/bin/python3", "main.py" ]
+ENTRYPOINT [ "python3", "main.py" ]

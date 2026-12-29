@@ -63,8 +63,8 @@ class OpcUaClientDataCapture:
             subscription = await client.create_subscription(
                 self.publish_interval_ms, self.sub_handler
             )
-            nodes = [client.get_node(nid) for nid in self.node_samples.keys()]
-            await subscription.subscribe_data_change(nodes)
+            nodes = [client.get_node_from_string(nid) for nid in self.node_samples.keys()]
+            await subscription.subscribe_data_change_many(nodes)
             await self.stop_client_event.wait()
 
     def _worker(self):

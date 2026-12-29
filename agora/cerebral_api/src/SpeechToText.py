@@ -1,6 +1,6 @@
 import os
 import azure.cognitiveservices.speech as speechsdk 
-import jsonify
+from flask import jsonify
 
 class STT:
     def __init__(self):
@@ -8,8 +8,9 @@ class STT:
         if not model_path:
             self.model = None
         else:
-            import whisper 
-            self.model = whisper.load_model(model_path)
+            from transformers import pipeline
+            # A Whisper model in Hugging Face format, such as openai/whisper-base
+            self.model = pipeline("automatic-speech-recognition", model=model_path)
 
     def recognize_with_whisper(self, audio_file_path):
         try:
@@ -17,7 +18,7 @@ class STT:
                 print("Whisper model not loaded")
                 return jsonify({'error': 'Whisper model not loaded'}), 400
             
-            result = self.model.transcribe(audio_file_path)
+            result = self.model(audio_file_path, return_timestamps=True)
             recognized_text = result["text"]
             print(f"Whisper recognized: {recognized_text}")
             return jsonify({'text': recognized_text})

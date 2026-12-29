@@ -30,37 +30,32 @@ app.MapGet("api/checkoutHistory", async (PostgreSqlService postgreSqlService, Da
     List<CheckoutHistory> checkoutHistory = await postgreSqlService.GetCheckoutHistory(startDate, endDate);
     return checkoutHistory;
 })
-.WithName("GetCheckoutHistory")
-.WithOpenApi();
+.WithName("GetCheckoutHistory");
 
 app.MapGet("api/products", async (PostgreSqlService postgreSqlService) =>
 {
     List<Product> products = await postgreSqlService.GetProducts();
     return products;
 })
-.WithName("GetProducts")
-.WithOpenApi();
+.WithName("GetProducts");
 
 app.MapPost("api/products", async (PostgreSqlService postgreSqlService, List<Product> products) =>
 {
     await postgreSqlService.UpsertProducts(products);
 })
-.WithName("UpdateProducts")
-.WithOpenApi();
+.WithName("UpdateProducts");
 
 app.MapDelete("api/products/{productId}", async (PostgreSqlService postgreSqlService, int productId) =>
 {
     await postgreSqlService.DeleteProduct(productId);
 })
-.WithName("DeleteProduct")
-.WithOpenApi();
+.WithName("DeleteProduct");
 
 app.MapGet("api/checkouts/", async (PostgreSqlService postgreSqlService) =>
 {
     return await postgreSqlService.GetCheckouts();
 })
-.WithName("GetCheckouts")
-.WithOpenApi();
+.WithName("GetCheckouts");
 
 app.MapGet("api/checkouts/{checkoutId}/toggle", async ([FromServices] PostgreSqlService postgreSqlService, [FromServices] TimedHostedService ths, int checkoutId) =>
 {
@@ -68,7 +63,6 @@ app.MapGet("api/checkouts/{checkoutId}/toggle", async ([FromServices] PostgreSql
     ths.RedistributeQueues();
     return toggleCheckout;
 })
-.WithName("ToggleCheckout")
-.WithOpenApi();
+.WithName("ToggleCheckout");
 
 app.Run();
